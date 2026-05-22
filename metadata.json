@@ -1,0 +1,5 @@
+{
+  "name": "Temple Runner 3D",
+  "description": "A high-performance Temple Run style endless runner built with React Three Fiber, featuring procedural tracks, smooth lane switching, and immersive 3D environments.",
+  "requestFramePermissions": []
+}
