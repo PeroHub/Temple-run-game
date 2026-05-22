@@ -3,6 +3,7 @@ import React, { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LANES, GameStatus } from '../constants';
+import { soundManager } from '../utils/soundManager';
 
 interface CollectibleProps {
   onCollect: () => void;
@@ -30,6 +31,7 @@ const Collectible: React.FC<CollectibleProps> = ({ onCollect, playerZ, segmentZ,
         const cameraX = state.camera.position.x;
         if (Math.abs(cameraX * 2 - LANES[lane]) < 1.5) {
           setCollected(true);
+          soundManager.playCoin();
           onCollect();
         }
       }

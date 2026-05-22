@@ -6,6 +6,7 @@ import Player from './Player';
 import TrackManager from './TrackManager';
 import { useGameStore } from '../store';
 import { GameStatus, PLAYER_SPEED_INC } from '../constants';
+import { soundManager } from '../utils/soundManager';
 
 const Scene: React.FC = () => {
   const status = useGameStore((state) => state.status);
@@ -16,6 +17,12 @@ const Scene: React.FC = () => {
 
   const playerRef = useRef<THREE.Group>(null);
   const [playerPositionZ, setPlayerPositionZ] = useState(0);
+
+  useEffect(() => {
+    if (status === GameStatus.GAMEOVER) {
+      soundManager.playGameOver();
+    }
+  }, [status]);
 
   useFrame((state, delta) => {
     if (status !== GameStatus.PLAYING) return;

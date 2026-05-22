@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { useKeyboardControls, Trail } from '@react-three/drei';
 import { LANES, JUMP_FORCE, GRAVITY, GameStatus } from '../constants';
 import { useGameStore } from '../store';
+import { soundManager } from '../utils/soundManager';
 
 interface PlayerProps {
   zPosition: number;
@@ -39,6 +40,7 @@ const Player = forwardRef<THREE.Group, PlayerProps>(({ zPosition, onCollide }, r
       } else if ((e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') && !isJumping) {
         setYVel(JUMP_FORCE);
         setIsJumping(true);
+        soundManager.playJump();
       } else if ((e.key === 'ArrowDown' || e.key === 's') && !isJumping) {
         setIsSliding(true);
         setTimeout(() => setIsSliding(false), 800);

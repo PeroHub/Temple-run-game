@@ -1,8 +1,9 @@
 
 import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Sky, Environment, Stars, Loader } from '@react-three/drei';
+import { Sky, Stars, Loader } from '@react-three/drei';
 import Scene from './components/Scene';
+import AudioManager from './components/AudioManager';
 import HUD from './components/UI/HUD';
 import Overlay from './components/UI/Overlay';
 import { useGameStore } from './store';
@@ -21,7 +22,8 @@ const App: React.FC = () => {
           <color attach="background" args={['#050505']} />
           
           {/* Lighting & Environment */}
-          <ambientLight intensity={0.5} />
+          <ambientLight intensity={0.4} />
+          <hemisphereLight intensity={0.6} color="#3b82f6" groundColor="#000000" />
           <directionalLight
             position={[10, 20, 10]}
             intensity={1.5}
@@ -36,9 +38,9 @@ const App: React.FC = () => {
           />
           <Sky distance={450000} sunPosition={[0, 1, 0]} inclination={0} azimuth={0.25} />
           <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
-          <Environment preset="forest" />
           
           <Scene />
+          <AudioManager />
         </Canvas>
       </Suspense>
 
